@@ -1,8 +1,5 @@
 import { Component } from "react";
-import Container from "react-bootstrap/Container";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Form from "react-bootstrap/Form";
+import { Container, Navbar, Nav, Form } from "react-bootstrap";
 import "./Header.css";
 
 class Header extends Component {
