@@ -1,0 +1,36 @@
+/* Mobile-first: base rules target small screens, then min-width
+   media queries progressively enhance for larger viewports. */
+
+.app-search {
+  display: flex;
+  align-items: center;
+}
+
+.app-search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  transition: width 0.2s ease, opacity 0.2s ease, padding 0.2s ease;
+}
+
+.app-search-open .app-search-input {
+  width: 140px;
+  opacity: 1;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #737373;
+  margin-left: 0.25rem;
+}
+
+.app-search-input::placeholder {
+  color: #8c8c8c;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .app-search-open .app-search-input {
+    width: 200px;
+  }
+}

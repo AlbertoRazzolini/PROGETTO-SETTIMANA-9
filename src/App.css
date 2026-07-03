@@ -1,0 +1,13 @@
+/* Mobile-first: base rules target small screens, then min-width
+   media queries progressively enhance for larger viewports. */
+
+.app-main {
+  padding-top: 64px;
+  min-height: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding-top: 76px;
+  }
+}

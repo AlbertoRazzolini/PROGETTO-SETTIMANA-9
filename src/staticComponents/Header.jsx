@@ -1,33 +1,20 @@
 import { Component } from "react";
-import { Container, Navbar, Nav, Form } from "react-bootstrap";
+import { Container, Navbar, Nav } from "react-bootstrap";
+import SearchBar from "./SearchBar.jsx";
 import "./Header.css";
 
 class Header extends Component {
-  state = {
-    searchOpen: false,
-  };
-
   handleLogoClick = (event) => {
     event.preventDefault();
     this.props.setSearchTerm("");
-    this.setState({ searchOpen: false });
   };
 
   handleVoidClick = (event) => {
     event.preventDefault();
   };
 
-  handleSearchIconClick = () => {
-    this.setState((prevState) => ({ searchOpen: !prevState.searchOpen }));
-  };
-
-  handleSearchChange = (event) => {
-    this.props.setSearchTerm(event.target.value);
-  };
-
   render() {
-    const { searchTerm } = this.props;
-    const { searchOpen } = this.state;
+    const { searchTerm, setSearchTerm } = this.props;
 
     return (
       <Navbar expand="lg" variant="dark" className="app-header" fixed="top">
@@ -63,37 +50,7 @@ class Header extends Component {
           </Navbar.Collapse>
 
           <Nav className="app-nav-right">
-            <Form
-              className={`app-search ${searchOpen ? "app-search-open" : ""}`}
-            >
-              <button
-                type="button"
-                className="app-icon-btn app-search-toggle"
-                onClick={this.handleSearchIconClick}
-                aria-label="Search"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    d="M15.5 15.5 21 21M17 10.5A6.5 6.5 0 1 1 4 10.5a6.5 6.5 0 0 1 13 0Z"
-                  />
-                </svg>
-              </button>
-              <Form.Control
-                type="search"
-                placeholder="Titles, people, genres"
-                value={searchTerm}
-                onChange={this.handleSearchChange}
-                className="app-search-input"
-              />
-            </Form>
+            <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
             <Nav.Link
               href="#"

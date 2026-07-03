@@ -1,0 +1,89 @@
+/* Mobile-first: base rules target small screens, then min-width
+   media queries progressively enhance for larger viewports. */
+
+.movie-row {
+  padding: 1rem 0.75rem;
+}
+
+.movie-row-title {
+  color: #e5e5e5;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.movie-row-status {
+  color: #808080;
+  font-size: 0.9rem;
+}
+
+.movie-row-error {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+.movie-row-track {
+  position: relative;
+}
+
+.movie-row-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.movie-row-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-row-arrow {
+  display: none;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .movie-row {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .movie-row-scroll {
+    gap: 0.75rem;
+  }
+}
+
+/* Desktop and up: hover-revealed scroll arrows */
+@media (min-width: 992px) and (hover: hover) {
+  .movie-row-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    bottom: 0.25rem;
+    width: 40px;
+    border: none;
+    background: rgba(20, 20, 20, 0.6);
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 2;
+  }
+
+  .movie-row-arrow-left {
+    left: 0;
+  }
+
+  .movie-row-arrow-right {
+    right: 0;
+  }
+
+  .movie-row-track:hover .movie-row-arrow {
+    opacity: 1;
+  }
+}
