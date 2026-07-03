@@ -1,0 +1,115 @@
+/* Mobile-first: base rules target small screens, then min-width
+   media queries progressively enhance for larger viewports. */
+
+.app-header {
+  background-color: #141414;
+  padding: 0.5rem 0.75rem;
+}
+
+.app-header-container {
+  gap: 0.5rem;
+}
+
+.app-logo {
+  color: #e50914 !important;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.app-nav .nav-link {
+  color: #e5e5e5;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.app-nav .nav-link:hover {
+  color: #b3b3b3;
+}
+
+.app-nav-right {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.app-icon-btn {
+  background: none;
+  border: none;
+  color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.app-icon-link {
+  color: #e5e5e5 !important;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem !important;
+}
+
+.app-kids {
+  font-size: 0.85rem;
+  color: #e5e5e5 !important;
+}
+
+.app-search {
+  display: flex;
+  align-items: center;
+}
+
+.app-search-input {
+  width: 0;
+  opacity: 0;
+  padding: 0;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  transition: width 0.2s ease, opacity 0.2s ease, padding 0.2s ease;
+}
+
+.app-search-open .app-search-input {
+  width: 140px;
+  opacity: 1;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #737373;
+  margin-left: 0.25rem;
+}
+
+.app-search-input::placeholder {
+  color: #8c8c8c;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .app-header {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .app-logo {
+    font-size: 1.75rem;
+  }
+
+  .app-search-open .app-search-input {
+    width: 200px;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 992px) {
+  .app-nav {
+    margin-left: 1.5rem;
+  }
+
+  .app-nav-right {
+    gap: 1rem;
+  }
+
+  .app-kids {
+    font-size: 0.9rem;
+  }
+}
