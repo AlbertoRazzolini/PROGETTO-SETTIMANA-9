@@ -57,6 +57,12 @@
   color: #e5e5e5 !important;
 }
 
+.app-nav-link-home {
+  display: flex !important;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 /* Tablet and up */
 @media (min-width: 768px) {
   .app-header {

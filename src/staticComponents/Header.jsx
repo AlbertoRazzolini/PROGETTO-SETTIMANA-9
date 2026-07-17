@@ -1,27 +1,23 @@
-import { Component } from "react";
 import { Container, Navbar, Nav } from "react-bootstrap";
 import SearchBar from "./SearchBar.jsx";
 import "./Header.css";
 
-class Header extends Component {
-  handleLogoClick = (event) => {
+function Header({ searchTerm, setSearchTerm }) {
+  const handleLogoClick = (event) => {
     event.preventDefault();
-    this.props.setSearchTerm("");
+    setSearchTerm("");
   };
 
-  handleVoidClick = (event) => {
+  const handleVoidClick = (event) => {
     event.preventDefault();
   };
 
-  render() {
-    const { searchTerm, setSearchTerm } = this.props;
-
-    return (
+  return (
       <Navbar expand="lg" variant="dark" className="app-header" fixed="top">
         <Container fluid className="app-header-container">
           <Navbar.Brand
             href="#"
-            onClick={this.handleLogoClick}
+            onClick={handleLogoClick}
             className="app-logo"
           >
             NETFLIX
@@ -31,19 +27,50 @@ class Header extends Component {
 
           <Navbar.Collapse id="main-nav-links">
             <Nav className="app-nav">
-              <Nav.Link href="#" onClick={this.handleVoidClick}>
+              <Nav.Link
+                href="#"
+                onClick={handleVoidClick}
+                className="app-nav-link-home"
+              >
+                {/* Icona "home-outline" da Ionicons (ionic.io/ionicons, MIT license) */}
+                <svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true">
+                  <path
+                    d="M80,212V416a48,48,0,0,0,48,48h80V328a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24V464h80a48,48,0,0,0,48-48V212"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="32"
+                  />
+                  <path
+                    d="M480,256,266.89,52c-5-5.28-16.69-5.34-21.78,0L32,256"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="32"
+                  />
+                  <path
+                    d="M400,179V64a16,16,0,0,0-16-16H344a16,16,0,0,0-16,16v51"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="32"
+                  />
+                </svg>
                 Home
               </Nav.Link>
-              <Nav.Link href="#" onClick={this.handleVoidClick}>
+              <Nav.Link href="#" onClick={handleVoidClick}>
                 TV Shows
               </Nav.Link>
-              <Nav.Link href="#" onClick={this.handleVoidClick}>
+              <Nav.Link href="#" onClick={handleVoidClick}>
                 Movies
               </Nav.Link>
-              <Nav.Link href="#" onClick={this.handleVoidClick}>
+              <Nav.Link href="#" onClick={handleVoidClick}>
                 New &amp; Popular
               </Nav.Link>
-              <Nav.Link href="#" onClick={this.handleVoidClick}>
+              <Nav.Link href="#" onClick={handleVoidClick}>
                 My List
               </Nav.Link>
             </Nav>
@@ -54,7 +81,7 @@ class Header extends Component {
 
             <Nav.Link
               href="#"
-              onClick={this.handleVoidClick}
+              onClick={handleVoidClick}
               className="app-kids"
             >
               KIDS
@@ -62,7 +89,7 @@ class Header extends Component {
 
             <Nav.Link
               href="#"
-              onClick={this.handleVoidClick}
+              onClick={handleVoidClick}
               className="app-icon-link"
               aria-label="Notifications"
             >
@@ -89,7 +116,7 @@ class Header extends Component {
 
             <Nav.Link
               href="#"
-              onClick={this.handleVoidClick}
+              onClick={handleVoidClick}
               className="app-icon-link"
               aria-label="Account"
             >
@@ -102,8 +129,7 @@ class Header extends Component {
           </Nav>
         </Container>
       </Navbar>
-    );
-  }
+  );
 }
 
 export default Header;
